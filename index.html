@@ -51,11 +51,12 @@ nav a:hover,nav a.on{background:var(--g);color:#fff}
 .checks li{display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px}
 .checks i{width:28px;height:28px;border-radius:50%;background:var(--g);flex:none;display:grid;place-items:center}
 .checks i:after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.stage{position:relative;width:min(440px,100%);margin-left:auto;display:block}
-.room{width:min(290px,70%);height:auto;aspect-ratio:9/16;border-radius:34px;object-fit:cover;box-shadow:var(--sh);margin-left:auto;margin-right:6%;transform:rotate(2deg);border:6px solid #fff}
-.bottle{position:absolute;left:0;bottom:-14px;width:min(190px,40%);background:#fff;border-radius:26px;padding:8px;border:3px solid var(--y);box-shadow:var(--sh);animation:fl 5s ease-in-out infinite}
-.man{position:absolute;right:-6px;top:6px;width:128px;height:128px;border-radius:50%;object-fit:cover;object-position:center 30%;border:5px solid var(--y);box-shadow:var(--sh);animation:fl 6s ease-in-out infinite reverse}
-@keyframes fl{50%{transform:translateY(-12px)}}
+.stage{position:relative;width:min(470px,100%);margin-left:auto;display:block}
+
+
+
+.hero-pack{position:relative;background:#fff;border-radius:44px;box-shadow:0 24px 60px rgba(10,95,36,.22);aspect-ratio:4/5}
+.hero-pack img{position:absolute;inset:22px;width:calc(100% - 44px);height:calc(100% - 44px);object-fit:contain}
 .perks{margin-top:-34px;position:relative;z-index:2}
 .perks ul{list-style:none;padding:20px 26px;background:#fff;border-radius:var(--rad);box-shadow:var(--sh);display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-weight:900;color:var(--g2)}
 .perks li{display:flex;gap:12px;align-items:center}
@@ -64,7 +65,7 @@ nav a:hover,nav a.on{background:var(--g);color:#fff}
 .split{display:grid;grid-template-columns:1fr auto;gap:50px;align-items:center}
 .split.rev{grid-template-columns:auto 1fr}.split.rev .vtxt{order:2}
 .vbox{position:relative;width:min(380px,100%);aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;box-shadow:var(--sh);margin-inline:auto}
-.vbox video{width:100%;height:100%;object-fit:cover;background:#000}
+.vbox video{width:100%;height:100%;object-fit:contain;background:#000}
 .play{position:absolute;inset:0;display:grid;place-items:center;border:0;cursor:pointer;background:linear-gradient(transparent 55%,rgba(0,0,0,.35))}
 .play b{width:78px;height:78px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,210,31,.7);animation:pu 2s infinite}
 .play b:after{content:"";border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent var(--g2);margin-left:6px}
@@ -76,8 +77,8 @@ nav a:hover,nav a.on{background:var(--g);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;margin-top:36px}
 .card{background:#fff;border-radius:var(--rad);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:.3s;border:1px solid #e3efe6}
 .card:hover{transform:translateY(-6px)}
-.ph{aspect-ratio:1/1.1;background:linear-gradient(#f4fbf5,#e1f4e5);display:grid;place-items:center;padding:16px}
-.ph img{max-height:100%;width:auto;mix-blend-mode:multiply}
+.ph{position:relative;aspect-ratio:4/5;background:#fff;border-bottom:1px solid #e3efe6;display:grid;place-items:center;padding:14px;overflow:hidden}
+.ph img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;object-position:center}
 .ph .soon{text-align:center;color:var(--g);font-weight:900}
 .ph .soon big{display:block;font-size:44px;line-height:1}
 .ph .soon small{display:block;margin-top:8px;color:var(--mut);font-weight:700;border:2px dashed #9ccaa7;border-radius:12px;padding:6px 12px}
@@ -130,7 +131,7 @@ dialog::backdrop{background:rgba(5,30,12,.7);backdrop-filter:blur(4px)}
  .bar .btn.top{display:none}
  .hero .wrap,.split,.split.rev,.fin{grid-template-columns:1fr}
  .split.rev .vtxt{order:0}
- .stage{margin-inline:auto}
+ .stage{margin-inline:auto;width:min(360px,100%)}
  .perks ul{grid-template-columns:1fr;padding:18px}
  .bg{grid-template-columns:repeat(2,1fr)}
  .fin{padding:32px 22px;border-radius:30px}
@@ -157,15 +158,13 @@ dialog::backdrop{background:rgba(5,30,12,.7);backdrop-filter:blur(4px)}
   <a class="btn" href="#products">Обрати продукцію →</a>
  </div>
  <div class="stage">
-  <img class="room" src="assets/img/hero-room.webp" alt="Гель для прання СВОЄ у світлій пральні" width="540" height="960" fetchpriority="high">
-  <img class="man" src="assets/img/hero-man.webp" alt="Рекламний персонаж СВОЄ" width="128" height="128">
-  <img class="bottle" src="assets/img/gel-3-8-sm.webp" alt="Гель для прання СВОЄ 3,8 л" width="243" height="360">
+  <div class="hero-pack"><img src="assets/img/gel-3-8.webp" alt="Гель для прання СВОЄ 3,8 л" width="1030" height="1526" fetchpriority="high"></div>
  </div>
 </div></section>
 
 <section class="intro" id="intro"><div class="wrap split">
  <div class="vtxt rv"><span class="tag">ВІДЕО</span><h2>Знайомтеся — СВОЄ!</h2><p class="sub">Ваш новий помічник у щоденній турботі про чистоту.</p><p style="margin-top:22px"><a class="btn y" href="#products">Дивитись продукцію →</a></p></div>
- <div class="vbox rv" data-title="Знайомтеся — СВОЄ!"><video preload="none" playsinline poster="assets/img/poster1.webp" data-src="assets/video/video1-intro.mp4"></video><button class="play" aria-label="Відтворити відео"><b></b></button></div>
+ <div class="vbox rv" data-title="Знайомтеся — СВОЄ!"><video preload="metadata" playsinline poster="assets/img/poster1.webp" src="assets/video/video1-intro.mp4"></video><button class="play" aria-label="Відтворити відео"><b></b></button></div>
 </div></section>
 
 <section id="products"><div class="wrap">
@@ -175,7 +174,7 @@ dialog::backdrop{background:rgba(5,30,12,.7);backdrop-filter:blur(4px)}
 </div></section>
 
 <section class="intro" id="usage"><div class="wrap split rev">
- <div class="vbox rv" data-title="Чистота починається з правильного догляду"><video preload="none" playsinline poster="assets/img/poster2.webp" data-src="assets/video/video2-usage.mp4"></video><button class="play" aria-label="Відтворити відео"><b></b></button></div>
+ <div class="vbox rv" data-title="Чистота починається з правильного догляду"><video preload="metadata" playsinline poster="assets/img/poster2.webp" src="assets/video/video2-usage.mp4"></video><button class="play" aria-label="Відтворити відео"><b></b></button></div>
  <div class="vtxt rv"><span class="tag">ЯК ЦЕ ПРАЦЮЄ</span><h2>Чистота починається з правильного догляду</h2><p class="sub">СВОЄ — частина вашого щоденного домашнього ритуалу.</p></div>
 </div></section>
 
@@ -192,8 +191,8 @@ dialog::backdrop{background:rgba(5,30,12,.7);backdrop-filter:blur(4px)}
 <section class="world" id="videos"><div class="wrap">
  <div class="head rv"><h2>СВОЄ — БІЛЬШЕ, НІЖ ПРОСТО ЧИСТОТА!</h2><p class="sub">Коли обираєш своє — це завжди особливе відчуття.</p></div>
  <div class="two">
-  <article class="vc rv"><div class="vbox" data-title="Коли знаєш, що обрати"><video preload="none" playsinline poster="assets/img/poster3.webp" data-src="assets/video/video3-choice.mp4"></video><button class="play" aria-label="Відтворити відео"><b></b></button></div><h3>Коли знаєш, що обрати</h3><button class="btn sm y zoom">Дивитись збільшено ⤢</button></article>
-  <article class="vc rv"><div class="vbox" data-title="Коли всі хочуть СВОЄ!"><video preload="none" playsinline poster="assets/img/poster4.webp" data-src="assets/video/video4-students.mp4"></video><button class="play" aria-label="Відтворити відео"><b></b></button></div><h3>Коли всі хочуть СВОЄ!</h3><button class="btn sm y zoom">Дивитись збільшено ⤢</button></article>
+  <article class="vc rv"><div class="vbox" data-title="Коли знаєш, що обрати"><video preload="metadata" playsinline poster="assets/img/poster3.webp" src="assets/video/video3-choice.mp4"></video><button class="play" aria-label="Відтворити відео"><b></b></button></div><h3>Коли знаєш, що обрати</h3><button class="btn sm y zoom">Дивитись збільшено ⤢</button></article>
+  <article class="vc rv"><div class="vbox" data-title="Коли всі хочуть СВОЄ!"><video preload="metadata" playsinline poster="assets/img/poster4.webp" src="assets/video/video4-students.mp4"></video><button class="play" aria-label="Відтворити відео"><b></b></button></div><h3>Коли всі хочуть СВОЄ!</h3><button class="btn sm y zoom">Дивитись збільшено ⤢</button></article>
  </div>
 </div></section>
 
@@ -238,14 +237,14 @@ function open(html){db.innerHTML=html;dlg.showModal()}
 dlg.addEventListener("close",()=>{db.innerHTML=""});
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("x"))dlg.close()});
 $("#catalog").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=PRODUCTS[b.dataset.p];
- open(`<h2 style="font-size:28px;padding-right:44px">${esc(p.name)} ${esc(p.size)}</h2>${p.img?`<img src="${p.img}" alt="" style="max-height:46vh;margin:14px auto;mix-blend-mode:multiply">`:""}<p style="margin-top:12px;color:var(--mut)">${esc(p.details||p.desc)}</p>`)});
+ open(`<h2 style="font-size:28px;padding-right:44px">${esc(p.name)} ${esc(p.size)}</h2>${p.img?`<img src="${p.img}" alt="" style="width:auto;max-width:100%;height:auto;max-height:50vh;object-fit:contain;margin:14px auto">`:""}<p style="margin-top:12px;color:var(--mut)">${esc(p.details||p.desc)}</p>`)});
 $$("[data-doc]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const d=DOCS[a.dataset.doc];open(`<h2 style="font-size:26px;padding-right:44px">${d[0]}</h2><p style="margin-top:12px;color:var(--mut)">${d[1]}</p>`)}));
 /* video: lazy, no autoplay */
 function arm(box){const v=$("video",box),btn=$(".play",box);
- btn.addEventListener("click",()=>{if(!v.src)v.src=v.dataset.src;v.controls=true;box.classList.add("on");v.play().catch(()=>{})});}
+ btn.addEventListener("click",()=>{v.controls=true;box.classList.add("on");v.play().catch(()=>{})});}
 $$(".vbox").forEach(arm);
 $$(".zoom").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".vc").querySelector(".vbox"),v=$("video",box);v.pause();
- open(`<h2 style="font-size:24px;padding-right:44px;margin-bottom:14px">${esc(box.dataset.title)}</h2><video controls playsinline autoplay poster="${v.poster}" src="${v.dataset.src}" style="width:100%"></video>`)}));
+ open(`<h2 style="font-size:24px;padding-right:44px;margin-bottom:14px">${esc(box.dataset.title)}</h2><video controls playsinline autoplay poster="${v.poster}" src="${v.getAttribute('src')}" preload="metadata" style="width:100%;max-height:80vh;object-fit:contain;background:#000"></video>`)}));
 dlg.addEventListener("close",()=>{});
 /* contacts */
 const C=CONTACTS,items=[["phone","Телефон",C.phone&&`<a href="tel:${esc(C.phone.replace(/\s/g,""))}">${esc(C.phone)}</a>`],["email","Email",C.email&&`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`],["address","Адреса",C.address&&esc(C.address)]].filter(i=>i[2]);
