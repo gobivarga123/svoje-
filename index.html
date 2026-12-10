@@ -251,7 +251,7 @@ const C=CONTACTS,items=[["phone","Телефон",C.phone&&`<a href="tel:${esc(C
 $("#clist").innerHTML=items.map(i=>`<li>${i[1]}: ${i[2]}</li>`).join("");
 if(!items.length)$("#cnote").textContent="Контактні дані буде додано найближчим часом.";
 const soc=[["instagram","Instagram"],["facebook","Facebook"],["tiktok","TikTok"],["youtube","YouTube"]].filter(s=>C[s[0]]);
-$("#flist").innerHTML=(items.length?items.map(i=>`<div>${i[2]}</div>`).join(""):"<div>Контакти — незабаром</div>")+soc.map(s=>`<a href="${esc(C[s[0]])}" target="_blank" rel="noopener">${s[1]}</a>`).join("");
+$("#flist").innerHTML=(items.length?items.map(i=>`<div>${i[2]}</div>`).join(""):"<div>svoje.ua@gmail.com</div>")+soc.map(s=>`<a href="${esc(C[s[0]])}" target="_blank" rel="noopener">${s[1]}</a>`).join("");
 $("#yr").textContent=new Date().getFullYear();
 /* menu */
 const bg=$(".burger"),nav=$("#nav");
