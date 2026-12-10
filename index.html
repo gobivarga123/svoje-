@@ -37,7 +37,20 @@ main{position:relative}
 .rail.l{left:0;border-right:1px solid #f4dcda}.rail.r{right:0;border-left:1px solid #f4dcda}
 .rail:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(17*var(--cell));margin-left:calc(-8.5*var(--cell));background:url(assets/img/ornament.svg) repeat-y center top/calc(17*var(--cell)) calc(17*var(--cell));image-rendering:pixelated}
 .rail.r:before{transform:scaleX(-1)}
-@media(max-width:1100px){:root{--sw:42px;--gx:12px;--cell:2px}}
+/* З'єднання орнаменту у верхніх і нижніх кутах */
+main::before,
+main::after{
+  content:"";
+  position:absolute;
+  left:var(--sw);
+  right:var(--sw);
+  height:5px;
+  background:var(--r);
+  z-index:31;
+  pointer-events:none;}
+main::before{top:0}
+main::after{bottom:0}
+ @media(max-width:1100px){:root{--sw:42px;--gx:12px;--cell:2px}}
 @media(max-width:700px){:root{--sw:0px;--gx:16px}.rail{display:none}}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e3efe6}
@@ -50,7 +63,7 @@ nav a:hover,nav a.on{background:var(--g);color:#fff}
 .burger span{display:block;width:22px;height:3px;background:var(--g);margin:5px auto;border-radius:3px;transition:.25s}
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 12% 30%,#fff,transparent 70%),linear-gradient(100deg,#eaf5f1 0%,#dcecf6 55%,#cfe6f4 100%);min-height:min(37vw,540px);display:flex;align-items:center}
-.hero-scene{position:absolute;right:var(--sw);bottom:0;width:min(72%,1060px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,transparent 0,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,transparent 0,#000 12%);mask-composite:intersect}
+.hero-scene{position:absolute;right:var(--sw);bottom:34px;width:min(72%,1060px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,transparent 0,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%),linear-gradient(180deg,transparent 0,#000 12%);mask-composite:intersect}
 .hero .wrap{position:relative;z-index:2;padding-block:34px 118px}
 .hero .txt{max-width:560px}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,rgba(255,255,255,.0));pointer-events:none}
