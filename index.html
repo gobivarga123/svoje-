@@ -249,7 +249,7 @@ dlg.addEventListener("close",()=>{});
 /* contacts */
 const C=CONTACTS,items=[["phone","Телефон",C.phone&&`<a href="tel:${esc(C.phone.replace(/\s/g,""))}">${esc(C.phone)}</a>`],["email","Email",C.email&&`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`],["address","Адреса",C.address&&esc(C.address)]].filter(i=>i[2]);
 $("#clist").innerHTML=items.map(i=>`<li>${i[1]}: ${i[2]}</li>`).join("");
-if(!items.length)$("#cnote").textContent="svoje.ua@gmail.com.";
+if(!items.length)$("#cnote").textContent="svoje.ua@gmail.com";
 const soc=[["instagram","Instagram"],["facebook","Facebook"],["tiktok","TikTok"],["youtube","YouTube"]].filter(s=>C[s[0]]);
 $("#flist").innerHTML=(items.length?items.map(i=>`<div>${i[2]}</div>`).join(""):"<div>svoje.ua@gmail.com</div>")+soc.map(s=>`<a href="${esc(C[s[0]])}" target="_blank" rel="noopener">${s[1]}</a>`).join("");
 $("#yr").textContent=new Date().getFullYear();
